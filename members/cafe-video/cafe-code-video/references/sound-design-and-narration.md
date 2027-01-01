@@ -6,12 +6,12 @@ Sound is half the film, and it is judged mercilessly: a click two frames late, a
 
 Scripts in `scripts/`:
 - `tts.py`: edge-tts narration, per line, with measured timing.
-- `synth.py`: a small procedural sound kit (tones, plucks, drums, effects, mixing, WAV out).
+- `synth.py`: a small procedural sound kit (tones, plucks, drums, effects, mixing, WAV out). numpy only — it does not need `soundfile`, `librosa` or `faster-whisper`.
 - `audio_check.sh`: loudness, true peak, clipping, silence and length.
 - `sync_check.py`: sound onsets against your event times.
 - `narration_windows.py`: turns `timing.json` into clip placements (`AT`), subtitle windows (`CAPS`) and a recommended film `DUR`.
 
-Required packages are listed in `requirements.txt`.
+Required packages are listed in `requirements.txt`; only `numpy` is needed for `synth.py`, the rest are per-workflow extras. Run `python "$SKILL_DIR/scripts/env_check.py" --need tts,music,whisper` once instead of probing each module.
 
 ## 1. Plan the sound
 

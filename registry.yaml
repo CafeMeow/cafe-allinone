@@ -11,8 +11,8 @@ package:
   layout: members/<group>/<id>/SKILL.md
   groups: 6
   members: 33
-  bytes: 257495376
-  files: 3628
+  bytes: 257515222
+  files: 3630
 
 naming_rules:
   - 大类目录与技能目录一律以 cafe- 开头
@@ -56,7 +56,7 @@ groups:
   cafe-video:
     label: 视频
     members: 1
-    bytes: 137169
+    bytes: 157015
     note: 代码渲染的 MP4
 
 members:
@@ -399,7 +399,7 @@ members:
     requires:
       python: [edge-tts, numpy, scipy]
       bin: [ffmpeg, ffprobe, node]
-    pin: {bytes: 137169, files: 21, tree_sha256: "34ee6597f55b4ef15fea31851fae7ec8103809b4d6d690ec327bf3cb649d8b75"}
+    pin: {bytes: 157015, files: 23, tree_sha256: "83b4cae8a2d0f530dc71aaa235aea343e0195bf088780b0b56300d8ebf44c482"}
 
 edge_kinds:
   runtime: 运行时直接执行目标成员的脚本或进程（subprocess / CLI / import），目标缺失即功能受损
