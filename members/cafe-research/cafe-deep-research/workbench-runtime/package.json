@@ -1,0 +1,19 @@
+{
+  "name": "cafe-research-workbench-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "cafe-research-workbench": "./bin/cafe-research-workbench.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/cafe-research-workbench.mjs start"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "workbenchRuntime": {
+    "product": "research",
+    "source": "src/ppt-editor"
+  }
+}

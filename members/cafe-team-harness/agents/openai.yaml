@@ -1,6 +1,0 @@
-interface:
-  display_name: "Team Harness 团队工作区指南"
-  short_description: "介绍并指导部署 SenseNova Team Harness 自托管人机协作工作区"
-  default_prompt: "使用 $cafe-team-harness 介绍一下 Team Harness 的核心概念和我们团队怎么部署使用。"
-policy:
-  allow_implicit_invocation: true

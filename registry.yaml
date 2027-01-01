@@ -1,0 +1,475 @@
+# cafe-allinone · registry.yaml
+# 唯一真源：大类分组、成员清单、能力代号、按 kind 分类的依赖边、pin 指纹。
+# 清点时间：2027-01-01（来源：members/ 实测，非人工声明）
+
+schema: cafe-allinone/registry.v1
+
+package:
+  name: cafe-allinone
+  display: Cafe-AllInOne
+  version: 0.1.0
+  layout: members/<group>/<id>/SKILL.md
+  groups: 6
+  members: 33
+  bytes: 257495376
+  files: 3628
+
+naming_rules:
+  - 大类目录与技能目录一律以 cafe- 开头
+  - 技能目录名 == 该技能 SKILL.md 的 frontmatter name（32/32 实测一致）
+  - 固定两级：members/cafe-<大类>/cafe-<技能>/；成员内部只允许 modules/ capability/ agents/ scripts/ references/ assets/ schemas/ prompts/ tests/ fonts/ 这类承载目录
+  - 不进入创作链、且在本机不可执行的外部技能，放包外 `vendor/`，不占成员名额
+  - cafe-data 按"一个模态一个成员"划分：Word / Excel / PPT / 图像 / 大文件 / PDF
+
+pin_method: 'tree_sha256 = sha256( 按相对路径排序后的每行 "<relpath>|<文件 sha256>" 拼接 )，行尾 \n；bytes/files 为该成员目录内全部常规文件合计，跳过 __pycache__/.pytest_cache 与 *.pyc/*.pyo；package.bytes/files 与 groups.<name>.bytes 均为各成员 pin 的合计。重算与校验：python scripts/pin.py [--check]'
+
+upstream_roots:
+  cafe-all: "C:/Users/micle/OneDrive/SkillSync/skills/cafe-all"
+  skills: "C:/Users/micle/OneDrive/SkillSync/skills"
+
+groups:
+  cafe-meta:
+    label: 元技能
+    members: 2
+    bytes: 518051
+    note: 造 / 萃取 / 融合 / 考试 / 进化的元层，不参与业务链路
+  cafe-research:
+    label: 研究与取证
+    members: 14
+    bytes: 4512954
+    note: 一个研究主控 + 九路检索源 + 三件辅助（大纲 / 成品形态 / 引注后处理）
+  cafe-data:
+    label: 数据与文档读取
+    members: 6
+    bytes: 2733675
+    note: 一个模态一个成员——Word / Excel / PPT / 图像 / 大文件 / PDF；读在这里，写图归 cafe-image
+  cafe-slides:
+    label: 演示与视觉叙事
+    members: 4
+    bytes: 223083804
+    note: PPT 工作台 + 信息图 + HTML 专题页 + 一镜到底叙事；体积几乎全在这里
+  cafe-image:
+    label: 图像生成与处理
+    members: 6
+    bytes: 26509723
+    note: 底层 API、环境诊断、风格模仿、简历图、拆图层、案例工作台
+  cafe-video:
+    label: 视频
+    members: 1
+    bytes: 137169
+    note: 代码渲染的 MP4
+
+members:
+  # ---------- cafe-meta ----------
+  - id: cafe-skill-barista
+    group: cafe-meta
+    role: meta
+    path: members/cafe-meta/cafe-skill-barista
+    provides: [skill:generate, skill:ctx2skill, skill:persona, skill:exam, skill:evolve, skill:fuse]
+    upstream: {root: skills, id: cafe-skill-barista, status: same}
+    requires:
+      bin: [git, node]
+    pin: {bytes: 501808, files: 44, tree_sha256: "58423c9fb1b3d444726db7d64425d2c9aa8ffea8fab18ed94b76e428508712d9"}
+
+  - id: cafe-update
+    group: cafe-meta
+    role: utility
+    path: members/cafe-meta/cafe-update
+    provides: [meta:update]
+    upstream: {root: self, status: self}
+    requires:
+      bin: [git]
+    pin: {bytes: 16243, files: 2, tree_sha256: "8ee9de8df3cfc52b603a61020092fef1f28dd6be2b4bf5dff0fa610063352ec5"}
+
+  # ---------- cafe-research ----------
+  - id: cafe-deep-research
+    group: cafe-research
+    role: hub
+    path: members/cafe-research/cafe-deep-research
+    provides: [research:report, research:evidence, research:quick, research:normal, research:heavy]
+    upstream: {root: cafe-all, id: cafe-deep-research, status: same}
+    requires:
+      python: [httpx]
+      bin: [node]
+    pin: {bytes: 4008149, files: 53, tree_sha256: "895e5bd957b64c7f1b71b9b3ebf1fdab9803b5f82550029bbe5ad0af927df66c"}
+
+  - id: cafe-deepresearch-cli
+    group: cafe-research
+    role: utility
+    path: members/cafe-research/cafe-deepresearch-cli
+    provides: [research:cli]
+    upstream: {root: cafe-all, id: cafe-deepresearch-cli, status: same}
+    requires:
+      bin: [npm]
+    pin: {bytes: 14795, files: 3, tree_sha256: "e8acb5586ca297900b2e0499a5a892d16f401782422cbb036fcf8c196b06eb89"}
+
+  - id: cafe-prepare-citations
+    group: cafe-research
+    role: utility
+    path: members/cafe-research/cafe-prepare-citations
+    provides: [research:citations]
+    upstream: {root: cafe-all, id: cafe-prepare-citations, status: drift, drift_note: "本地比上游多 261 B"}
+    pin: {bytes: 25110, files: 4, tree_sha256: "3dc1e4922ae1c6d57a7e4e457508b786f90cd13fd90e2e39d8c64fce4c8fbc45"}
+
+  - id: cafe-research-report
+    group: cafe-research
+    role: utility
+    path: members/cafe-research/cafe-research-report
+    provides: [research:outline]
+    upstream: {root: cafe-all, id: cafe-research-report, status: same}
+    pin: {bytes: 11836, files: 3, tree_sha256: "7e702626adaa8984a219d28ebf00b94bb661232ee90391abfa569ec417a96243"}
+
+  - id: cafe-report-format-discovery
+    group: cafe-research
+    role: utility
+    path: members/cafe-research/cafe-report-format-discovery
+    provides: [research:format]
+    upstream: {root: cafe-all, id: cafe-report-format-discovery, status: drift, drift_note: "本地比上游多 8 B"}
+    pin: {bytes: 2527, files: 3, tree_sha256: "60763c87e63ccf4283c6fece2fb8038d863bf3d32af4b1e1274ce06cbfcc22c1"}
+
+  - id: cafe-search-academic
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-academic
+    provides: [search:academic, search:paper, search:ref-tree]
+    upstream: {root: cafe-all, id: cafe-search-academic, status: same}
+    requires:
+      python: [arxiv, beautifulsoup4, deepxiv-sdk, httpx, playwright, pypdf, semanticscholar]
+    pin: {bytes: 283760, files: 30, tree_sha256: "e73190b57e741a143f6565fc5e40829ab93f23f867e41602e515d99eb24142cb"}
+
+  - id: cafe-search-code
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-code
+    provides: [search:code, search:github, search:stackoverflow, search:huggingface]
+    upstream: {root: cafe-all, id: cafe-search-code, status: same}
+    requires:
+      python: [httpx]
+    pin: {bytes: 24208, files: 9, tree_sha256: "f4aa26db09612e6e5de88f5589d58f22e2b3b6f69a835e1db4006ab6a4f20a64"}
+
+  - id: cafe-search-finance
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-finance
+    provides: [search:finance]
+    upstream: {root: cafe-all, id: cafe-search-finance, status: same}
+    requires:
+      python: [mootdx, yfinance]
+    pin: {bytes: 31244, files: 5, tree_sha256: "2ca5ae6f73fbc840534042944dd8f60c1da449f912096f3e6eb5a46be9a865c8"}
+
+  - id: cafe-search-image
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-image
+    provides: [search:image]
+    upstream: {root: cafe-all, id: cafe-search-image, status: same}
+    pin: {bytes: 8352, files: 5, tree_sha256: "b41f35684ac1119e15d54dfd62e50780717f736f7c9bed8a6f9214c7adb9b81c"}
+
+  - id: cafe-search-market-cn
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-market-cn
+    provides: [search:market-cn, search:policy]
+    upstream: {root: cafe-all, id: cafe-search-market-cn, status: same}
+    pin: {bytes: 13411, files: 4, tree_sha256: "152582bad32c52cb8a8c820edb972b30bce1a61e97f69972a273e136d8099e0d"}
+
+  - id: cafe-search-social-cn
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-social-cn
+    provides: [search:social-cn]
+    upstream: {root: cafe-all, id: cafe-search-social-cn, status: same}
+    requires:
+      python: [httpx]
+    pin: {bytes: 23451, files: 8, tree_sha256: "bc00d8d8c6c61340c7166e41581a0103630721c4f9e3db26bffd6cf83ed34c29"}
+
+  - id: cafe-search-social-en
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-social-en
+    provides: [search:social-en]
+    upstream: {root: cafe-all, id: cafe-search-social-en, status: same}
+    requires:
+      python: [httpx]
+    pin: {bytes: 18637, files: 9, tree_sha256: "5502f6cace366ef1751eb0df12e03a180ed31f70e860bd200b6829b9fe45691e"}
+
+  - id: cafe-search-social-media
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-social-media
+    provides: [search:trends]
+    upstream: {root: cafe-all, id: cafe-search-social-media, status: same}
+    requires:
+      python: [httpx]
+    pin: {bytes: 30416, files: 10, tree_sha256: "7c32adce423b40db88523d355b98eab04fe9fa3736867da0d6fce4436187121a"}
+
+  - id: cafe-search-year-report
+    group: cafe-research
+    role: satellite
+    path: members/cafe-research/cafe-search-year-report
+    provides: [search:annual-report]
+    upstream: {root: cafe-all, id: cafe-search-year-report, status: same}
+    pin: {bytes: 17058, files: 4, tree_sha256: "1a4cab55e65d3a5e31ed9e416085e1ac467a1a9731646ff8bd3c83a1a0b3d3a4"}
+
+  # ---------- cafe-data（六模态：Word / Excel / PPT / 图像 / 大文件 / PDF）----------
+  - id: cafe-word
+    group: cafe-data
+    role: core
+    path: members/cafe-data/cafe-word
+    provides: [doc:word-read, doc:word-write, doc:word-edit, doc:word-comment]
+    upstream: {root: self, status: self}
+    requires:
+      python: [python-docx, lxml, pandas, defusedxml]
+      bin: [libreoffice, npm, pandoc, pdftoppm, soffice]
+      env_optional: [CAFE_DATA]
+    pin: {bytes: 1203644, files: 63, tree_sha256: "0e4f459a8497ff6f4847b43e5efeb793e0cc9fe1d6d4f322743c17c14781e088"}
+    note: 由 cafe-da-non-spreadsheet-analysis/capability/word-analysis 升级为独立成员；写入章节来自 docx 笔记（references/docx-write.zh.md）
+
+  - id: cafe-excel
+    group: cafe-data
+    role: core
+    path: members/cafe-data/cafe-excel
+    provides: [data:table, data:clean, data:filter, data:stats, data:pivot, data:chart, data:export, data:formula-recalc]
+    upstream: {root: cafe-all, id: cafe-da-excel-workflow, status: edited, drift_note: "改名 cafe-excel；补写入纪律与 xlsx 笔记，已脱离上游字节一致"}
+    requires:
+      python: [matplotlib, openpyxl, pandas, pyarrow]
+      bin: [soffice]
+    pin: {bytes: 221228, files: 51, tree_sha256: "cf9c519fe9d31f3fd1596b1b676c1729f8b0c5e9a1424e5853eed1ae91f63039"}
+    note: 内含 capability/ 44 个能力叶，按需加载；references/xlsx-write.zh.md 是公式重算与 openpyxl 坑位表
+
+  - id: cafe-ppt
+    group: cafe-data
+    role: core
+    path: members/cafe-data/cafe-ppt
+    provides: [doc:ppt-read, doc:ppt-write, doc:ppt-edit]
+    upstream: {root: self, status: self}
+    requires:
+      python: [python-pptx, PyMuPDF, pandas, defusedxml]
+      bin: [libreoffice, npm, pdftoppm, soffice]
+      env_optional: [CAFE_DATA]
+    pin: {bytes: 1232584, files: 60, tree_sha256: "1ca79ccbd1b5dfb13903fd5d1bcc0bf80adf39780718a9276f7c06240cd7d854"}
+    note: 由 cafe-da-non-spreadsheet-analysis/capability/ppt-analysis 升级；写入章节来自 pptx 笔记（references/pptx-write.zh.md）；设计级做 PPT 仍归 cafe-slides
+
+  - id: cafe-image-ocr
+    group: cafe-data
+    role: utility
+    path: members/cafe-data/cafe-image-ocr
+    provides: [data:image-ocr, data:chart-extract]
+    upstream: {root: cafe-all, id: cafe-da-image-caption, status: edited, drift_note: "改名 cafe-image-ocr；定位从核心成员降为脚本通道与兜底"}
+    requires:
+      python: [Pillow, openai, matplotlib, openpyxl, pandas]
+    pin: {bytes: 29880, files: 4, tree_sha256: "078fced9e647f5bec9445ee58ad1b8474adfc64a1dab534384e14ca66fd76fba"}
+    note: '不是图片首选入口：单张交互走宿主模型直接读图；只有批量、文件内嵌图、需结构化 JSON、非交互、需可复现时才调它。前置条件是配好 OpenAI 兼容端点与 openai SDK'
+
+  - id: cafe-large-file
+    group: cafe-data
+    role: core
+    path: members/cafe-data/cafe-large-file
+    provides: [data:large-table, data:streaming]
+    upstream: {root: cafe-all, id: cafe-da-large-file-analysis, status: edited, drift_note: "改名 cafe-large-file；补与 cafe-excel 的门槛分工"}
+    requires:
+      python: [matplotlib, numpy, openpyxl, pandas, pyarrow]
+    pin: {bytes: 13854, files: 3, tree_sha256: "8791663b49e7ff8f42cd8556b427c39d5b9a82e8ebf8cccbe8716e8fa5fe02f0"}
+    note: ≥10 万行、>1M 行、多文件拼接的唯一入口；只换读法不换统计口径
+
+  - id: cafe-pdf
+    group: cafe-data
+    role: core
+    path: members/cafe-data/cafe-pdf
+    provides: [doc:pdf-read, doc:pdf-write, doc:pdf-ops, doc:pdf-form, doc:pdf-render]
+    upstream: {root: none, id: null, status: merged}
+    requires:
+      python: [Pillow, PyMuPDF, pandas, pdfplumber, pypdf]
+      bin: [pdfimages, pdftoppm, pdftotext, qpdf]
+      env_optional: [CAFE_DATA]
+    pin: {bytes: 32485, files: 6, tree_sha256: "27cf2fd0660282fe9befce93c6ff73726f81df7b643125ec272e4d89898e0fbe"}
+    note: 原外部收录的 cafe-pdf + 并入的 pdf-analysis 解析能力；references/{pdf-reading.md,pdf-ops.zh.md}
+
+  # ---------- cafe-slides ----------
+  - id: cafe-ppt-barista
+    group: cafe-slides
+    role: hub
+    path: members/cafe-slides/cafe-ppt-barista
+    provides: [slides:deck, slides:outline, slides:edit, slides:lint, slides:workbench, slides:doctor, slides:native-template]
+    upstream: {root: cafe-all, id: cafe-ppt-barista, status: drift, drift_note: "本地 2699 文件 / 222.7 MB，上游 143 文件 / 145.0 MB；多出 export_pptx/node_modules 与字体产物"}
+    requires:
+      python: [CairoSVG, Pillow, PyMuPDF, fonttools, markitdown, numpy, opencv-python, openpyxl, pdfminer.six, playwright, pypdf, python-docx, python-pptx, requests]
+      bin: [node, npm, soffice]
+      env_optional: [API_SERVER_KEY]
+    pin: {bytes: 222713654, files: 2699, tree_sha256: "f488bf79d2b82ad9e2a602f3da97b80d9258b57e6a60cfd11b77f48824408a67"}
+    note: 内含 modules/{entry,story,standard,dazzle,creative,native-template,tools,doctor,workbench}，对外仍以 cafe-ppt-<模块> 作为别名
+
+  - id: cafe-infographic
+    group: cafe-slides
+    role: core
+    path: members/cafe-slides/cafe-infographic
+    provides: [visual:infographic]
+    upstream: {root: cafe-all, id: cafe-infographic, status: same}
+    requires:
+      bin: [node]
+    pin: {bytes: 222179, files: 166, tree_sha256: "56e3b012a7cc3bc39c9354f64549cdf007b12afc01d8ada5a84c9f5d5619b549"}
+
+  - id: cafe-md-to-html-report
+    group: cafe-slides
+    role: core
+    path: members/cafe-slides/cafe-md-to-html-report
+    provides: [visual:html-report]
+    upstream: {root: cafe-all, id: cafe-md-to-html-report, status: same}
+    pin: {bytes: 30448, files: 7, tree_sha256: "572b4d008d2cd5bbc9cafdf5fb547035f8fd2ce51d275f91e18e116dde5851fc"}
+
+  - id: cafe-motion-html
+    group: cafe-slides
+    role: core
+    path: members/cafe-slides/cafe-motion-html
+    provides: [visual:motion-story]
+    upstream: {root: cafe-all, id: cafe-motion-html, status: drift, drift_note: "本地比上游多 8 B"}
+    requires:
+      python: [Pillow]
+      bin: [ffmpeg, ffprobe, node]
+    pin: {bytes: 117523, files: 32, tree_sha256: "ef40c9cf199d090b83632a023c395462162ce92d97f8c87f20d19e37d9e61f69"}
+
+  # ---------- cafe-image ----------
+  - id: cafe-image-studio
+    group: cafe-image
+    role: hub
+    path: members/cafe-image/cafe-image-studio
+    provides: [image:studio, image:generate, image:edit, image:case]
+    upstream: {root: cafe-all, id: cafe-image-studio, status: same}
+    requires:
+      python: [Pillow, agent-client-protocol, httpx, python-dotenv]
+      bin: [node, npm]
+    pin: {bytes: 24895464, files: 133, tree_sha256: "124ac0c1a098c8a44b7fe735c1a5bc02994c5086676fafbab9503c7523127a2d"}
+
+  - id: cafe-image-base
+    group: cafe-image
+    role: core
+    path: members/cafe-image/cafe-image-base
+    provides: [image:api, image:generate, image:edit, image:recognize]
+    upstream: {root: cafe-all, id: cafe-image-base, status: same}
+    requires:
+      python: [Pillow, httpx, python-dotenv, typing_extensions]
+      bin: [git]
+    pin: {bytes: 209530, files: 37, tree_sha256: "c56a757636900ba6b794335d3f7a8fa2d4d015b248eed77232e2c8a5a8077339"}
+    note: 被 cafe-image-doctor / imitate / resume / cafe-infographic / cafe-research-report 共同依赖
+
+  - id: cafe-image-doctor
+    group: cafe-image
+    role: utility
+    path: members/cafe-image/cafe-image-doctor
+    provides: [image:doctor]
+    upstream: {root: cafe-all, id: cafe-image-doctor, status: same}
+    requires:
+      python: []
+    pin: {bytes: 13894, files: 4, tree_sha256: "e07bfdfac70d5da508d1f7628251dd7c01b5dfc9d1fe5b399e07b6f491daef92"}
+
+  - id: cafe-image-imitate
+    group: cafe-image
+    role: satellite
+    path: members/cafe-image/cafe-image-imitate
+    provides: [image:imitate]
+    upstream: {root: cafe-all, id: cafe-image-imitate, status: same}
+    pin: {bytes: 33898, files: 8, tree_sha256: "013893d81784e03ecd42772a482acf944c402cffa2f369ec13f5035f699869a2"}
+
+  - id: cafe-image-resume
+    group: cafe-image
+    role: satellite
+    path: members/cafe-image/cafe-image-resume
+    provides: [image:resume]
+    upstream: {root: cafe-all, id: cafe-image-resume, status: same}
+    pin: {bytes: 23955, files: 4, tree_sha256: "033bd819a8e51446d1d0e190875069bf5aa10959162dd5f2e8feeb941652a681"}
+
+  - id: cafe-image-to-layers
+    group: cafe-image
+    role: satellite
+    path: members/cafe-image/cafe-image-to-layers
+    provides: [image:to-layers]
+    upstream: {root: cafe-all, id: cafe-image-to-layers, status: same}
+    requires:
+      python: [Pillow, fonttools, numpy, opencv-python-headless, scipy, skia-pathops, uharfbuzz]
+      bin: [node, npm]
+    pin: {bytes: 1332982, files: 134, tree_sha256: "8028bd645f5c69ac60024c4c963527f9009b21210a780533c61ec4cf9f1c7eba"}
+
+  # ---------- cafe-video ----------
+  - id: cafe-code-video
+    group: cafe-video
+    role: core
+    path: members/cafe-video/cafe-code-video
+    provides: [video:render]
+    upstream: {root: cafe-all, id: cafe-code-video, status: same}
+    requires:
+      python: [edge-tts, numpy, scipy]
+      bin: [ffmpeg, ffprobe, node]
+    pin: {bytes: 137169, files: 21, tree_sha256: "34ee6597f55b4ef15fea31851fae7ec8103809b4d6d690ec327bf3cb649d8b75"}
+
+edge_kinds:
+  runtime: 运行时直接执行目标成员的脚本或进程（subprocess / CLI / import），目标缺失即功能受损
+  dispatch: 把子任务或检索职责派给目标成员，目标缺失时按文档降级
+  doc: 文档级引用（说明、模板库、协作建议），不产生执行，缺失只影响提示质量
+  exclusion: 排他边界，表达"不用于 X，请用 Y"，不是依赖
+  superseded: 目标成员是默认入口，本成员仅在被显式点名时使用
+
+edges:
+  # ---- cafe-research ----
+  - {from: cafe-deep-research, to: cafe-prepare-citations, kind: runtime, evidence: references/stage-library.md}
+  - {from: cafe-deep-research, to: cafe-search-academic, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-search-code, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-search-finance, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-search-market-cn, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-search-social-cn, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-search-social-en, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-search-social-media, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-search-year-report, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-search-image, kind: dispatch, evidence: agents/research.md}
+  - {from: cafe-deep-research, to: cafe-research-report, kind: doc, evidence: agents/report-planner.md}
+  - {from: cafe-deepresearch-cli, to: cafe-deep-research, kind: superseded, evidence: SKILL.md}
+  - {from: cafe-prepare-citations, to: cafe-deep-research, kind: doc, evidence: SKILL.md}
+  - {from: cafe-research-report, to: cafe-image-base, kind: doc, evidence: SKILL.md}
+  - {from: cafe-report-format-discovery, to: cafe-research-report, kind: exclusion, evidence: SKILL.md}
+  - {from: cafe-search-code, to: cafe-search-academic, kind: exclusion, evidence: SKILL.md}
+  - {from: cafe-search-finance, to: cafe-search-year-report, kind: doc, evidence: SKILL.md}
+  - {from: cafe-search-social-cn, to: cafe-search-social-en, kind: exclusion, evidence: SKILL.md}
+  - {from: cafe-search-social-en, to: cafe-search-social-cn, kind: exclusion, evidence: SKILL.md}
+
+  # ---- cafe-data ----
+  - {from: cafe-word, to: cafe-image-ocr, kind: runtime, evidence: SKILL.md}
+  - {from: cafe-ppt, to: cafe-image-ocr, kind: runtime, evidence: SKILL.md}
+  - {from: cafe-pdf, to: cafe-image-ocr, kind: runtime, evidence: SKILL.md}
+  - {from: cafe-excel, to: cafe-image-ocr, kind: doc, evidence: SKILL.md}
+  - {from: cafe-excel, to: cafe-large-file, kind: exclusion, evidence: SKILL.md}
+
+  # ---- cafe-slides ----
+  - {from: cafe-ppt-barista, to: cafe-deep-research, kind: dispatch, evidence: SKILL.md}
+  - {from: cafe-infographic, to: cafe-image-base, kind: runtime, evidence: SKILL.md}
+
+  # ---- cafe-image ----
+  - {from: cafe-image-doctor, to: cafe-image-base, kind: runtime, evidence: SKILL.md}
+  - {from: cafe-image-imitate, to: cafe-image-base, kind: runtime, evidence: SKILL.md}
+  - {from: cafe-image-imitate, to: cafe-image-doctor, kind: doc, evidence: README.md}
+  - {from: cafe-image-resume, to: cafe-image-base, kind: runtime, evidence: SKILL.md}
+  - {from: cafe-image-base, to: cafe-image-imitate, kind: exclusion, evidence: SKILL.md}
+  - {from: cafe-image-base, to: cafe-infographic, kind: exclusion, evidence: SKILL.md}
+
+  # ---- cafe-video ----
+  - {from: cafe-code-video, to: cafe-motion-html, kind: exclusion, evidence: SKILL.md}
+
+# 包外：不占成员名额，不参与路由
+vendor: {}   # 2027-01-01 核对：vendor/ 已不在磁盘；openai-docs 按已移除处理
+
+# 别名解析表：alias -> 成员 id 或 <成员 id>:<模块>
+aliases:
+  # cafe-data 重组前的旧名（2027-01-01）
+  cafe-da-excel-workflow: {target: cafe-excel, note: "改名"}
+  cafe-da-large-file-analysis: {target: cafe-large-file, note: "改名"}
+  cafe-da-image-caption: {target: cafe-image-ocr, note: "改名"}
+  cafe-da-non-spreadsheet-analysis: {target: cafe-word, also: [cafe-ppt], note: "拆分为 cafe-word 与 cafe-ppt"}
+  pdf-analysis: {target: cafe-pdf, note: "并入 cafe-pdf"}
+  # cafe-ppt-barista 的模块代号（包内模块，不是独立技能）
+  cafe-ppt-entry: {target: "cafe-ppt-barista:entry"}
+  cafe-ppt-story: {target: "cafe-ppt-barista:story"}
+  cafe-ppt-standard: {target: "cafe-ppt-barista:standard"}
+  cafe-ppt-dazzle: {target: "cafe-ppt-barista:dazzle"}
+  cafe-ppt-creative: {target: "cafe-ppt-barista:creative"}
+  cafe-ppt-native: {target: "cafe-ppt-barista:native-template"}
+  cafe-ppt-tools: {target: "cafe-ppt-barista:tools"}
+  cafe-ppt-doctor: {target: "cafe-ppt-barista:doctor"}
+  cafe-ppt-workbench: {target: "cafe-ppt-barista:workbench"}

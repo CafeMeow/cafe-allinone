@@ -1,6 +1,0 @@
-interface:
-  display_name: "Word/PDF/PPT 文档分析"
-  short_description: "Word, PDF and PPT parsing and data analysis"
-  default_prompt: "使用 $cafe-da-non-spreadsheet-analysis 解析这份 PDF 合同并提取关键条款和表格数据。"
-policy:
-  allow_implicit_invocation: true

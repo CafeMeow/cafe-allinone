@@ -1,0 +1,463 @@
+{
+  "note": "由 scripts/check_duplicates.py --update 生成；副本允许存在，但不允许悄悄分叉。",
+  "groups": [
+    {
+      "sha256": "495debc8fa967b77ed37799747b049832f2c95b2ecdb9f19ddcd68f8c9f96ab9",
+      "size": 246716,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd"
+      ]
+    },
+    {
+      "sha256": "a5db454991de6c9d52db8d2dda43d2f27f4cfa2e62c012d6bf202deef90659ce",
+      "size": 175013,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd"
+      ]
+    },
+    {
+      "sha256": "6978ba7e889070b0c3cb5b546b23e5a6c3516134afc53b87a21f482ca33f3858",
+      "size": 155120,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd"
+      ]
+    },
+    {
+      "sha256": "39c6396b7b1f096885c3ceba5dab30e3ee14291c45a1d6fa6038ec4db69d88d0",
+      "size": 85288,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd"
+      ]
+    },
+    {
+      "sha256": "4de4390a26e7e44e682ed98b39872cce2620f807f5b0de421567a43f74526388",
+      "size": 76483,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd"
+      ]
+    },
+    {
+      "sha256": "809f77f658f71e10f5cfbf99e25c895a23a4e62c81210b59a2fe8c7fb24849d2",
+      "size": 52387,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd"
+      ]
+    },
+    {
+      "sha256": "906056aeb02255c4cc0d7f7ad4db28712e238e18995b68bdaf3d445c1b39a3e6",
+      "size": 35256,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/validators/base.py",
+        "members/cafe-data/cafe-word/scripts/office/validators/base.py"
+      ]
+    },
+    {
+      "sha256": "60580c222b22548a4c306438a631ae2355db889ff59847cfcfd47943445a7132",
+      "size": 27109,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/microsoft/wml-2010.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/microsoft/wml-2010.xsd"
+      ]
+    },
+    {
+      "sha256": "335e9ecd40bb594ec4b916ac8c7b9eead4e16fe1b79f9d4105fdb1c43b66bb1c",
+      "size": 26718,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd"
+      ]
+    },
+    {
+      "sha256": "86c9ac8549d84af107daac8f6b3b0b9ed1113eae22be8fef4c5f2b606f23ae36",
+      "size": 25788,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd"
+      ]
+    },
+    {
+      "sha256": "f812dffca0bb66db6e2ec2e01dd19258636b2a5a3a0bb949a2e7295665e0ce61",
+      "size": 23895,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd"
+      ]
+    },
+    {
+      "sha256": "670a057b2348def8a579903599fdcab9dad1c00bb89a009e8ef9a5545a354e20",
+      "size": 21607,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/validators/pptx.py",
+        "members/cafe-data/cafe-word/scripts/office/validators/pptx.py"
+      ]
+    },
+    {
+      "sha256": "760e1ba11f707e804adc865eeb82a14ee41810e199ef54765caacdafc20cd962",
+      "size": 20264,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/validators/docx.py",
+        "members/cafe-data/cafe-word/scripts/office/validators/docx.py"
+      ]
+    },
+    {
+      "sha256": "04092727b041df9613d0dbd7cddd3af695acac22872c790376adcd24165d5e9e",
+      "size": 19461,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/validators/redlining.py",
+        "members/cafe-data/cafe-word/scripts/office/validators/redlining.py"
+      ]
+    },
+    {
+      "sha256": "2dbfd4719505bf39b568005994a433997cbeac59cebc9d4867d564c94e9ba03a",
+      "size": 15082,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd"
+      ]
+    },
+    {
+      "sha256": "49bbe9114e49214df2ccc324cb3ac8d1d1aa1c3a0947f94c286765e86647b32e",
+      "size": 11558,
+      "paths": [
+        "members/cafe-data/cafe-ppt/LICENSE.txt",
+        "members/cafe-data/cafe-word/LICENSE.txt"
+      ]
+    },
+    {
+      "sha256": "263d0cf2bc9347a5e4eb4ddcb79f652f67755cecbc4d2b9da63ed91eefdf4af0",
+      "size": 10500,
+      "paths": [
+        "members/cafe-research/cafe-deep-research/scripts/open_sources/providers/annual_report_cn.py",
+        "members/cafe-research/cafe-deep-research/scripts/open_sources/providers/annual_report_sec.py"
+      ]
+    },
+    {
+      "sha256": "4e50694720d6efcf6d308b1b8e6fdb8f797981afddb49b33ea6d2c4a755246aa",
+      "size": 10221,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/helpers/pptx_chart.py",
+        "members/cafe-data/cafe-word/scripts/office/helpers/pptx_chart.py"
+      ]
+    },
+    {
+      "sha256": "82334e80f8c6308ff8a6b9c47f2e235e49aa8326f45503183978c007d7531fb6",
+      "size": 9258,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/soffice.py",
+        "members/cafe-data/cafe-word/scripts/office/soffice.py"
+      ]
+    },
+    {
+      "sha256": "aabcbb126609a518a78b007c1e6ab76e1016f136964f3afb3a5eda51584e983d",
+      "size": 9047,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd"
+      ]
+    },
+    {
+      "sha256": "a665e391b6d85dfd982d697b108b9707bde90fb87bf89e7a6eec259179001de0",
+      "size": 8024,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/validate.py",
+        "members/cafe-data/cafe-word/scripts/office/validate.py"
+      ]
+    },
+    {
+      "sha256": "ec24c8039acb44422b65c2d99af82d4f21007d17bc33c87d36549904a29702d8",
+      "size": 7702,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd"
+      ]
+    },
+    {
+      "sha256": "6ec3425c89d6bf6eec5dd0d82c0ed0fb606064b6d4692a696323ee86814de0e4",
+      "size": 7472,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd"
+      ]
+    },
+    {
+      "sha256": "71a6e04d3dbb21e4b705da8bb9a3c71e4295a389c15c09bd255f216de238097b",
+      "size": 7102,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd"
+      ]
+    },
+    {
+      "sha256": "d90722af8f1439ae6b82d57858ee0b0720e320eb309cf30371666338aa66d106",
+      "size": 6556,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd"
+      ]
+    },
+    {
+      "sha256": "2f7c6b2a8a9d7a7e0dfa32ff3f13856275d83d0bbe968c7fc9954d0f665e7588",
+      "size": 5820,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd"
+      ]
+    },
+    {
+      "sha256": "70a3c67959f9ad2333016328716101bf8b476e682f29830cc9ee8da63dca7cc2",
+      "size": 4762,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd"
+      ]
+    },
+    {
+      "sha256": "68e70502fac5db668b0383efcfd1fd0049d0c1444bae7e154ce4916b3f87f0b4",
+      "size": 4557,
+      "paths": [
+        "members/cafe-research/cafe-search-academic/scripts/search_utils.py",
+        "members/cafe-research/cafe-search-code/scripts/search_utils.py",
+        "members/cafe-research/cafe-search-social-cn/scripts/search_utils.py",
+        "members/cafe-research/cafe-search-social-en/scripts/search_utils.py"
+      ]
+    },
+    {
+      "sha256": "84a27a314942e3204a8f917cb554413f1ccb9b9bda84ea74ea6f5e58a12cdcc4",
+      "size": 4407,
+      "paths": [
+        "members/cafe-research/cafe-deep-research/scripts/open_sources/providers/academic/search_utils.py",
+        "members/cafe-research/cafe-deep-research/scripts/open_sources/providers/search_utils.py"
+      ]
+    },
+    {
+      "sha256": "76f39741394ce04105ee578a1cbf784e61987c4077da1fe45d85c03cf0bfba52",
+      "size": 4171,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/helpers/__init__.py",
+        "members/cafe-data/cafe-word/scripts/office/helpers/__init__.py"
+      ]
+    },
+    {
+      "sha256": "f5e69bc0280a2aae659766f782d2af47738c6c97ffabb0b10a871489f60280bc",
+      "size": 4106,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd"
+      ]
+    },
+    {
+      "sha256": "85e17de88d4c1af45a571732eb862024cd7897e380efa5825bcfdbe57db21a64",
+      "size": 3812,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/microsoft/wml-2012.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/microsoft/wml-2012.xsd"
+      ]
+    },
+    {
+      "sha256": "903ad967f6bd11bde628f74d39a9f8c1f5ade40c7cc85f96143781e29463bbcd",
+      "size": 3624,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/helpers/pptx_theme.py",
+        "members/cafe-data/cafe-word/scripts/office/helpers/pptx_theme.py"
+      ]
+    },
+    {
+      "sha256": "2dd1b7ce7cf5be453fd2db72b6d6072259ede8193db7518c72439fa26fd7ad72",
+      "size": 3563,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd"
+      ]
+    },
+    {
+      "sha256": "e2b8176fa850674d653044642fe741b346221d14fd4f1d93250021e1d99d34b5",
+      "size": 3452,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/helpers/pptx_slide.py",
+        "members/cafe-data/cafe-word/scripts/office/helpers/pptx_slide.py"
+      ]
+    },
+    {
+      "sha256": "4900b6fb52c087f0a1e156d5ee7ff2cd575f88efee9a52c23a988bc3c0e8b13d",
+      "size": 3206,
+      "paths": [
+        "members/cafe-research/cafe-deep-research/scripts/open_sources/providers/github_issues.py",
+        "members/cafe-research/cafe-deep-research/scripts/open_sources/providers/github_repositories.py"
+      ]
+    },
+    {
+      "sha256": "fc3d4398375c68a8aa0d608dad9003a3e5cc566f3d16a443f92fca3799ed2df3",
+      "size": 3202,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/mce/mc.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/mce/mc.xsd"
+      ]
+    },
+    {
+      "sha256": "ee7e7e1b9a1340536e25e87c8650a2b90a43b0e67d02d6746cd430048b3c1439",
+      "size": 2905,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd"
+      ]
+    },
+    {
+      "sha256": "7f112630ff0a2bf450fb80ccc7d891fb2bfd70866c4913590d3a91f43744d4ec",
+      "size": 2667,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd"
+      ]
+    },
+    {
+      "sha256": "69688ea15f82a870053b9a60c79359063dbcfeec9cdabafabad51a53934bc35b",
+      "size": 2565,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd"
+      ]
+    },
+    {
+      "sha256": "49ec1c03440a9b5590e69acdf92b200fe133697de0b05f43a129fb94d1885026",
+      "size": 2005,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd"
+      ]
+    },
+    {
+      "sha256": "6731624fcb1b0df9ab0533bc8fa2d8caa09d419b2280285bdda6c9e94d874f7d",
+      "size": 1798,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/microsoft/wml-cex-2018.xsd"
+      ]
+    },
+    {
+      "sha256": "2a6b823a7c6da33bedb8ea9be74199db8a907530ecf9d3b31f31f92c4539a4c2",
+      "size": 1392,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd"
+      ]
+    },
+    {
+      "sha256": "607ffb6879cf5d5d765bfdfb2548f3f427ea964ddee6d08a15f0dc781749866d",
+      "size": 1377,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd"
+      ]
+    },
+    {
+      "sha256": "57567431dcaf5dae08c5f7ae1eeb2c9a4d2d762a912cd09758f620469d226947",
+      "size": 1297,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd"
+      ]
+    },
+    {
+      "sha256": "1624b1ee04781508421fd5d8a7a8fd054196be5e1e122736c7ed350161bf4b89",
+      "size": 1273,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd"
+      ]
+    },
+    {
+      "sha256": "17581a2683f0ecbfd4c64656f1dff7236a4563127b5d056da750a9fd61e26f67",
+      "size": 1254,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd"
+      ]
+    },
+    {
+      "sha256": "73dde8f5752d4047975fe2948d2ea99d26c1dab981a9739e77624a666090272a",
+      "size": 1015,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/microsoft/wml-cid-2016.xsd"
+      ]
+    },
+    {
+      "sha256": "b8bf0d8670a8ba8ea2dd441e7f22a81be7dfca520ca93306e99e4403c234a3b2",
+      "size": 915,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/microsoft/wml-2018.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/microsoft/wml-2018.xsd"
+      ]
+    },
+    {
+      "sha256": "4048c35b8949bab9f8ac58c2fcd0b534c5626fbe1d2bc88522a3724a0514d091",
+      "size": 898,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd"
+      ]
+    },
+    {
+      "sha256": "1973a7ede01d55d351c50422ff451a1ad1f8f52cc792178f14b62f75c123e01f",
+      "size": 753,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/microsoft/wml-symex-2015.xsd"
+      ]
+    },
+    {
+      "sha256": "06555ced1e626ebcd9bb4a495b78d9596555f945b09161dea6c4cd4d8874a0ba",
+      "size": 635,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd"
+      ]
+    },
+    {
+      "sha256": "441556f2bfff0b49a3a4bae82cac5188aaee5419ddfa288dc0a58ce271f2237d",
+      "size": 604,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd"
+      ]
+    },
+    {
+      "sha256": "db28df195a3a1da2c749162c4e5736c94fc4e3d5e20d767d5ff68a37fdd46fd5",
+      "size": 547,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+        "members/cafe-data/cafe-word/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd"
+      ]
+    },
+    {
+      "sha256": "e0ca8ab0784fa520a6103031771f87ed44e9b908ccd1fd2d72c6155abcfecbc4",
+      "size": 473,
+      "paths": [
+        "members/cafe-slides/cafe-ppt-barista/modules/workbench/workbench-runtime/dist/brand-mark.svg",
+        "members/cafe-slides/cafe-ppt-barista/modules/workbench/workbench-runtime/dist/favicon.svg"
+      ]
+    },
+    {
+      "sha256": "09a53b0969b042794ce29e5ee2487db365d57f7e95d691b145f5c60cb98144df",
+      "size": 351,
+      "paths": [
+        "members/cafe-data/cafe-ppt/scripts/office/validators/__init__.py",
+        "members/cafe-data/cafe-word/scripts/office/validators/__init__.py"
+      ]
+    },
+    {
+      "sha256": "95c5e542a7d53a88ac3938fe17409a23a88b08f152d129bfd60da212d888c152",
+      "size": 338,
+      "paths": [
+        "members/cafe-slides/cafe-motion-html/assets/template/prompts/video/dives/01-opening.txt",
+        "members/cafe-slides/cafe-motion-html/assets/template/prompts/video/dives/02-destination.txt"
+      ]
+    }
+  ]
+}

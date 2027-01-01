@@ -1,0 +1,6 @@
+interface:
+  display_name: "大文件 Excel 高性能分析"
+  short_description: "Streaming and Parquet analysis for 10k+ rows"
+  default_prompt: "使用 $cafe-large-file 以 Parquet 流式方式分析这个十万行 Excel 文件。"
+policy:
+  allow_implicit_invocation: true

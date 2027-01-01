@@ -1,0 +1,6 @@
+interface:
+  display_name: "PPT 文件读写"
+  short_description: "Read, fill and edit .pptx files at the file level"
+  default_prompt: "使用 $cafe-ppt 把这份 deck 的全部文本与图表数据抽出来，或按已有母版批量替换文字与配图。"
+policy:
+  allow_implicit_invocation: true

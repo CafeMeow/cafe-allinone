@@ -1,0 +1,22 @@
+# Python 运行产物（成员脚本运行后生成，不入库、不计入 pin）
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 运行时产物
+cafe-runs/
+*.log
+*.tmp
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+.screenshots/
+
+# Trae / 会话过程产物（不随库上传）
+.trae/
+
+# 本地部署/挂载残留
+*.junction

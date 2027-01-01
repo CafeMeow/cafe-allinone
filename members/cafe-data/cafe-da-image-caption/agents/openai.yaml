@@ -1,6 +1,0 @@
-interface:
-  display_name: "图片理解与数据提取"
-  short_description: "Vision image captioning and chart/table OCR"
-  default_prompt: "使用 $cafe-da-image-caption 提取这张图表截图里的数据并整理成 Excel。"
-policy:
-  allow_implicit_invocation: true
