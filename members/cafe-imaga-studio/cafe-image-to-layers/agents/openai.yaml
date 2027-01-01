@@ -1,0 +1,6 @@
+interface:
+  display_name: "图片图层拆解"
+  short_description: "将海报或截图拆分为可独立编辑图层并重建遮挡内容素材"
+  default_prompt: "使用 $cafe-image-to-layers 把这张海报拆分成可独立编辑的图层素材。"
+policy:
+  allow_implicit_invocation: true

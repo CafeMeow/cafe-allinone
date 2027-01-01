@@ -1,0 +1,6 @@
+interface:
+  display_name: "图像底层 API 工具箱"
+  short_description: "底层图像生成、图像编辑、VLM 识别与 LLM 文本优化 API 封装（供上层技能调用）"
+  default_prompt: "使用 $cafe-image-base 直接调用底层生图/识图工具完成这次图像接口调用。"
+policy:
+  allow_implicit_invocation: false

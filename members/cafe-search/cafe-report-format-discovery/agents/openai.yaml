@@ -1,0 +1,6 @@
+interface:
+  display_name: "研究交付形式推荐"
+  short_description: "根据研究需求推荐交付形式 format 字符串（report/paper/table 等）"
+  default_prompt: "使用 $cafe-report-format-discovery 帮我判断这个研究需求最适合的交付形式。"
+policy:
+  allow_implicit_invocation: true

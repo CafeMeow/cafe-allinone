@@ -1,0 +1,6 @@
+interface:
+  display_name: "图像环境诊断器"
+  short_description: "图像底层技能与 SN_API_KEY 等环境变量的检查、诊断与 .env 配置助手"
+  default_prompt: "使用 $cafe-image-doctor 检查图像生成的环境变量和依赖是否配置正常。"
+policy:
+  allow_implicit_invocation: true

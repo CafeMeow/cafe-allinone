@@ -1,0 +1,6 @@
+interface:
+  display_name: "DeepResearch CLI 启动器"
+  short_description: "一键安装、预检并运行独立进程 DeepResearch CLI 深度研究"
+  default_prompt: "使用 $cafe-deepresearch-cli 启动独立深度研究进程调研这个主题，并给我 Web 进度页。"
+policy:
+  allow_implicit_invocation: true

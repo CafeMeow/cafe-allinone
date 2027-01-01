@@ -1,0 +1,1 @@
+# cafe-image-base scripts

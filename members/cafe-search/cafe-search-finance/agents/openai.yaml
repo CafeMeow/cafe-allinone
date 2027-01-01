@@ -1,0 +1,6 @@
+interface:
+  display_name: "金融财经数据搜索"
+  short_description: "搜索股票行情 K 线、财务报表、上市公司基本面与财经公告新闻"
+  default_prompt: "使用 $cafe-search-finance 查询这家公司近三年的财务指标和股价走势。"
+policy:
+  allow_implicit_invocation: true

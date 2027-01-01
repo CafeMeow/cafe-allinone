@@ -1,0 +1,6 @@
+interface:
+  display_name: "开发者代码搜索"
+  short_description: "搜索代码示例、GitHub 项目与 Issue、技术问答和 HuggingFace 模型"
+  default_prompt: "使用 $cafe-search-code 在 GitHub 和 Stack Overflow 上查这个报错的开源解决方案。"
+policy:
+  allow_implicit_invocation: true

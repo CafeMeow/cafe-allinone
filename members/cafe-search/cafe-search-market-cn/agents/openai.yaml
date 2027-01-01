@@ -1,0 +1,6 @@
+interface:
+  display_name: "中国市场官方数据搜索"
+  short_description: "免注册免 Key 检索中国市场、宏观、贸易、招投标与政策法规官方源"
+  default_prompt: "使用 $cafe-search-market-cn 查找这个行业最近两年的官方统计与招投标数据。"
+policy:
+  allow_implicit_invocation: true

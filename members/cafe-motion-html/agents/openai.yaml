@@ -1,0 +1,7 @@
+interface:
+  display_name: "一镜到底动效网页故事"
+  short_description: "Motion-driven HTML stories with Seedance clips"
+  brand_color: "#B85C3C"
+  default_prompt: "Use $cafe-motion-html to build a continuous-shot motion-driven HTML visual story around my theme."
+policy:
+  allow_implicit_invocation: true

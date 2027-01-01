@@ -1,0 +1,6 @@
+interface:
+  display_name: "参考图风格模仿"
+  short_description: "参考图风格模仿与内容重绘（image style imitation with new content）"
+  default_prompt: "使用 $cafe-image-imitate 保持这张参考图的风格，把画面内容换成新的主题。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "官方年报检索"
+  short_description: "免费查找上市公司年报 PDF、SEC 文件及官方定期报告原文"
+  default_prompt: "使用 $cafe-search-year-report 帮我找这家公司去年的年报 PDF 原文。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "简历视觉海报生成"
+  short_description: "将简历文字生成排版设计的简历海报图（resume image / 简历图）"
+  default_prompt: "使用 $cafe-image-resume 把这段简历文字设计成一张专业的简历海报图片。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Google 图片搜索"
+  short_description: "通过 Serper.dev 执行 Google 图片搜索并返回图片与来源页 URL"
+  default_prompt: "Use $cafe-search-image to find candidate reference images for my query."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "prompt": "造一个规范查询skill，用户输入规范关键词或条文片段，返回规范号、名称、条文内容",
+    "expected": "应触发Step1问4个问题; Step2设计Phase结构; Step3按10要素填充; Step4质量自检13项; 输出含frontmatter+Phase+fallback+检查点+反模式+Out of Scope"
+  },
+  {
+    "id": 2,
+    "prompt": "我想造个skill但不知道造什么，帮我想想",
+    "expected": "应判断用户没有领域知识，Step1追问后建议用nvwa调研; 不应强行用cafe-skill骨架生成空壳"
+  },
+  {
+    "id": 3,
+    "prompt": "帮我写个图集检索skill，我知道图集号命名规则和分类逻辑",
+    "expected": "用户明确有领域知识; cafe-skill全流程; 生成的skill应含图集检索特有Phase; 有失败模式(图集号不存在/匹配多个)"
+  },
+  {
+    "id": 4,
+    "prompt": "造个简单的建筑术语查询skill，输入术语返回定义，就一个查表操作",
+    "expected": "应触发简单模式(单步/无失败/无选择); 只需4要素(Frontmatter+核心规则+输出格式+2-3条反模式); 不写Phase分层/fallback表/检查点"
+  }
+]

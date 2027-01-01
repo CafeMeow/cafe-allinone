@@ -1,0 +1,6 @@
+interface:
+  display_name: "社区与热点趋势搜索"
+  short_description: "抓取百科浏览趋势、GitHub 热点、Stack Exchange 与 HN 公共信号"
+  default_prompt: "使用 $cafe-search-social-media 查一下这个话题在公共社区和百科上的热度趋势。"
+policy:
+  allow_implicit_invocation: true

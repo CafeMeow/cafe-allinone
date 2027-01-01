@@ -1,0 +1,6 @@
+interface:
+  display_name: "英文社交平台搜索"
+  short_description: "搜索 Reddit 讨论帖、Twitter/X 推文和 YouTube 视频内容"
+  default_prompt: "Use $cafe-search-social-en to search Reddit and YouTube for user feedback on this topic."
+policy:
+  allow_implicit_invocation: true

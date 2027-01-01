@@ -1,0 +1,19 @@
+{
+  "name": "cafe-ppt-barista-workbench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "cafe-ppt-barista-workbench": "./bin/cafe-ppt-barista-workbench.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/cafe-ppt-barista-workbench.mjs start"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "workbenchRuntime": {
+    "variant": "workbench-core",
+    "builtAt": "2026-08-13T03:12:25.820Z"
+  }
+}

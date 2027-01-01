@@ -1,0 +1,6 @@
+interface:
+  display_name: "Code Video 代码视频"
+  short_description: "Code-driven video generation with frame QA and MP4 export"
+  default_prompt: "Use $cafe-code-video to create a deterministic code-driven video and verify the rendered MP4."
+policy:
+  allow_implicit_invocation: true

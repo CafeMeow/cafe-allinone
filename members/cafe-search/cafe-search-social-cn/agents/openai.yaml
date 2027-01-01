@@ -1,0 +1,6 @@
+interface:
+  display_name: "中文社交平台搜索"
+  short_description: "B站视频、知乎问答、抖音脚本检索及小红书微博网页兜底"
+  default_prompt: "使用 $cafe-search-social-cn 搜索知乎和 B 站上关于这个话题的讨论。"
+policy:
+  allow_implicit_invocation: true

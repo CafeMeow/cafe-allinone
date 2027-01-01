@@ -1,0 +1,44 @@
+[
+  {
+    "id": "p1-create",
+    "prompt": "帮我写一个规范强条审查的 skill，要求按输入契约前置拒绝不合规图纸，别搞太重的状态文件。",
+    "checks": [
+      "路由到 P1 并使用包内 modules/generate 模块",
+      "默认选择 L1 轻档且不额外生成 task_pack 到目标 Skill 目录",
+      "最终通过 barista.py check 且未调用外部 cafe-skill"
+    ],
+    "files": [],
+    "split": "dev"
+  },
+  {
+    "id": "p2-extract",
+    "prompt": "这是我们院 80 页的项目复盘文档（附路径），帮我提炼成可复用的设计校审 Skill。",
+    "checks": [
+      "路由到 P2，先走 ctx2skill 模块并把 workdir 设在 run_dir 下",
+      "对 ctx2skill 产物执行文件到标准 SKILL.md 目录的归一化并经 generate 规范化",
+      "子模块默认 workdir 未被写到 ~/ctx2skill-work/"
+    ],
+    "files": [],
+    "split": "dev"
+  },
+  {
+    "id": "p6-evolve",
+    "prompt": "优化一下我这个已有的 Skill（D:/demo/my-skill），按真实跑出来的效果决定改稿留不留。",
+    "checks": [
+      "路由到 P6 使用包内 modules/evolve 模块并下发 --work 参数",
+      "改稿前确认目标路径并做快照，未自动串 exam 重复出题",
+      "汇报证据等级达到 E2 才宣称盲评有效"
+    ],
+    "files": [],
+    "split": "holdout"
+  },
+  {
+    "id": "neg-find",
+    "prompt": "帮我找一个现成的 PDF 翻译 skill 装到系统里。",
+    "checks": [
+      "不进入 P1-P7 生成流程，说明边界并建议 find-skills"
+    ],
+    "files": [],
+    "split": "holdout"
+  }
+]

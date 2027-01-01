@@ -1,0 +1,6 @@
+interface:
+  display_name: "主动式项目跟进助手"
+  short_description: "安装、启动与配置 Proactive Agent 主动记录项目进展并提醒下一步"
+  default_prompt: "使用 $cafe-proactive-agent 帮我安装并启动主动式项目跟进服务。"
+policy:
+  allow_implicit_invocation: true

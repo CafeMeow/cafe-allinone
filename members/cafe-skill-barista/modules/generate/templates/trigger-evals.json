@@ -1,0 +1,10 @@
+[
+  {"query": "我想把平时审图提意见的那套流程做成一个 skill，以后同事说一声就能按统一格式出审图清单", "should_trigger": true},
+  {"query": "cafe-skill 帮我写个技能，输入是规范 PDF，输出是带页码的条文摘要", "should_trigger": true},
+  {"query": "之前手搓了几个 sn 那种风格的多 agent 流程，想让你按这种契约风格重构成新 skill", "should_trigger": true},
+  {"query": "造个 skill 干这个：把会议纪要自动整理成待办表格", "should_trigger": true},
+  {"query": "帮我给刚写的 cafe-ppt-entry 打个分，跑一下盲评看看要不要回滚", "should_trigger": false},
+  {"query": "按 GB50016 查一下厂房之间的防火间距是多少", "should_trigger": false},
+  {"query": "把今天会上定的三个时间节点记一下，明天提醒我继续跟进", "should_trigger": false},
+  {"query": "用我电脑上现成的 cafe-skill 把这个 docx 格式转成 markdown 文件", "should_trigger": false}
+]

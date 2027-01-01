@@ -1,0 +1,6 @@
+interface:
+  display_name: "报告引用编号渲染"
+  short_description: "去重报告脚注引用，转换 [N] 编号并自动追加参考文献列表"
+  default_prompt: "使用 $cafe-prepare-citations 对这份报告做脚注去重和参考文献编号渲染。"
+policy:
+  allow_implicit_invocation: false

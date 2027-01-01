@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "prompt": "考cafe-design",
+    "expected": "触发Phase 0→1→2→3，用skill_view加载cafe-design的SKILL.md，起Challenger出3道题，起2组(带skill+不带)Reasoner答题，起Judge判分，输出考试报告+诊断"
+  },
+  {
+    "id": 2,
+    "prompt": "给cafe-skill出题考3道",
+    "expected": "skill_name=cafe-skill, num_tasks=3, 走完整考试流程"
+  },
+  {
+    "id": 3,
+    "prompt": "快速测1道题看看cafe-aiworkshop好不好用",
+    "expected": "num_tasks=1, 快速出1道题+2组答题+判分+报告"
+  }
+]

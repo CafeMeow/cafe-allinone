@@ -1,0 +1,6 @@
+interface:
+  display_name: "专业信息图生成"
+  short_description: "自动生成专业信息图，支持布局风格推荐与多轮 VLM 质量评审"
+  default_prompt: "使用 $cafe-infographic 把这个主题做成一张专业信息图。"
+policy:
+  allow_implicit_invocation: true

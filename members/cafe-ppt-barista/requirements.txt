@@ -1,0 +1,17 @@
+# Cafe-PPT-Barista 核心 Python 依赖（覆盖附件解析、HTML 渲染、PPTX 打包、备用搜索生图）
+pypdf>=4.0
+python-docx>=1.1
+playwright>=1.45
+python-pptx>=1.0
+requests>=2.31
+Pillow>=10.0
+
+# 以下为可选增强依赖（部分文档/图像处理脚本在未安装时会自动降级，按需安装）：
+# PyMuPDF>=1.24          # PDF 页面高清转图；native-template 在非 Windows（soffice 预览）下也需它转 PNG
+# pdfminer.six>=20221105 # PDF 备用文本提取
+# openpyxl>=3.1          # Excel 表格附件解析
+# markitdown>=0.0.1      # 多格式文档转 Markdown 增强
+# fonttools>=4.50        # 字体子集化与字体处理
+# numpy>=1.26            # 图像数值处理
+# opencv-python-headless>=4.9 # 图像处理（如智能抠图等高级处理）
+# cairosvg>=2.7          # SVG 转 PNG（Windows 下需 Cairo 环境，非必需可跳过）

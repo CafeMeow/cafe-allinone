@@ -1,0 +1,6 @@
+interface:
+  display_name: "学术文献搜索"
+  short_description: "学术论文检索、全文精读、参考文献引用链追溯与百科查询"
+  default_prompt: "使用 $cafe-search-academic 检索这个方向的学术论文并梳理核心引用关系。"
+policy:
+  allow_implicit_invocation: true
