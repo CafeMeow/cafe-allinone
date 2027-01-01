@@ -5,6 +5,7 @@
 //   node text_audit.mjs PROJECT_DIR [--page index.html] [--times 2.2,8.5,33] [--step 1]
 //     [--min-size 24] [--safe 24] [--min-alpha 0.25] [--allow "textA|textB,textC|textD"]
 //     [--forbid "title part,30.0,46.0; caption snippet,40.0,46.0"]   (text containing substring must be gone)
+//     [--ignore-dom "#player,.hud"]   (skip that DOM text entirely; data-audit-ignore is always skipped)
 //     [--out build/text_audit.json] [--warn-only]
 // Notes:
 //  - Canvas 2D text drawn with ctx.fillText / ctx.fillText on the main <canvas> is captured.
@@ -23,6 +24,8 @@ const minSize = +opt('min-size', 24), safe = +opt('safe', 24), minAlpha = +opt('
 const allow = opt('allow', '') ? String(opt('allow', '')).split(',').filter(Boolean).map(s => s.split('|')) : [];
 const forbid = opt('forbid', '') ? String(opt('forbid', '')).split(';').filter(Boolean).map(s => { const [sub, a, b] = s.split(','); return { sub, a: +a, b: +b }; }) : [];
 const outJson = opt('out', null), warnOnly = argv.includes('--warn-only');
+// Skip chrome that is not part of the film: any element marked data-audit-ignore, plus --ignore-dom selectors.
+const ignoreDom = opt('ignore-dom', '') ? String(opt('ignore-dom', '')).split(',').map(s => s.trim()).filter(Boolean) : [];
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
@@ -73,13 +76,15 @@ const times = opt('times', null) ? String(opt('times', '')).split(',').map(Numbe
 })();
 
 const collect = async t => {
-  const r = await page.evaluate(async tt => {
+  const r = await page.evaluate(async ([tt, ignore]) => {
     window.__boxes = []; window.__rec = true;
     await window.seek(tt);
     window.__rec = false;
     const dom = [];
     for (const el of document.body.querySelectorAll('*')) {
       if (['SCRIPT', 'STYLE', 'CANVAS'].includes(el.tagName)) continue;
+      if (el.hasAttribute('data-audit-ignore') || el.closest('[data-audit-ignore]')) continue;
+      if (ignore.length && ignore.some(sel => { try { return el.matches(sel) || el.closest(sel); } catch { return false; } })) continue;
       const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join('');
       if (!own) continue;
       const st = getComputedStyle(el), b = el.getBoundingClientRect();
@@ -87,7 +92,7 @@ const collect = async t => {
       dom.push({ text: own, x: b.left, y: b.top, w: b.width, h: b.height, size: parseFloat(st.fontSize), alpha: +st.opacity, dom: true });
     }
     return { boxes: window.__boxes, dom, w: innerWidth, h: innerHeight };
-  }, t);
+  }, [t, ignoreDom]);
 
   const issues = [];
   const items = [...r.boxes.filter(b => b.alpha >= minAlpha), ...r.dom.filter(b => b.alpha >= minAlpha)];

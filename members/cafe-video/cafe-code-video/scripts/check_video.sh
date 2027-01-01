@@ -4,7 +4,15 @@
 #   audio: any = report only (default), 0 = must have no audio stream, 1 = must have one
 V=$1; W=$2; H=$3; FPS=$4; DMIN=$5; DMAX=$6; AUD=${7:-any}
 [ -f "$V" ] || { echo "usage: check_video.sh VIDEO W H FPS MIN_DUR MAX_DUR [audio any|0|1]"; exit 1; }
-python3 - "$V" "$W" "$H" "$FPS" "$DMIN" "$DMAX" "$AUD" <<'EOF'
+# Pick a Python 3 that actually runs. A Microsoft Store `python3` stub sits on PATH, exits 0 and
+# prints nothing, so probe for output instead of trusting `command -v` or the exit code.
+if [ -z "$PYTHON" ]; then
+  for c in python3 python; do
+    if [ "$("$c" -c 'import sys;print(sys.version_info[0])' 2>/dev/null)" = "3" ]; then PYTHON=$c; break; fi
+  done
+fi
+[ -n "$PYTHON" ] || { echo "no working Python 3 on PATH; set PYTHON=/path/to/python" >&2; exit 2; }
+"$PYTHON" - "$V" "$W" "$H" "$FPS" "$DMIN" "$DMAX" "$AUD" <<'EOF'
 import json, re, subprocess, sys
 v, W, H, FPS, DMIN, DMAX, AUD = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), sys.argv[7]
 p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-count_frames", "-of", "json", v],

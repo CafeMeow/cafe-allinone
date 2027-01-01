@@ -3,7 +3,15 @@
 # usage: sh audio_check.sh FILE [TARGET_LUFS=-14]
 F=$1; TGT=${2:--14}
 [ -f "$F" ] || { echo "usage: audio_check.sh FILE [TARGET_LUFS]"; exit 1; }
-python3 - "$F" "$TGT" <<'EOF'
+# Pick a Python 3 that actually runs. A Microsoft Store `python3` stub sits on PATH, exits 0 and
+# prints nothing, so probe for output instead of trusting `command -v` or the exit code.
+if [ -z "$PYTHON" ]; then
+  for c in python3 python; do
+    if [ "$("$c" -c 'import sys;print(sys.version_info[0])' 2>/dev/null)" = "3" ]; then PYTHON=$c; break; fi
+  done
+fi
+[ -n "$PYTHON" ] || { echo "no working Python 3 on PATH; set PYTHON=/path/to/python" >&2; exit 2; }
+"$PYTHON" - "$F" "$TGT" <<'EOF'
 import json, re, subprocess, sys
 f, tgt = sys.argv[1], float(sys.argv[2])
 p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", f], capture_output=True, text=True).stdout)

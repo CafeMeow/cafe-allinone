@@ -41,7 +41,19 @@ def load(p):
 
 def main():
     if len(sys.argv) < 3: sys.exit(__doc__)
-    cfg = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    raw = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    # Accept the documented object form, and a bare array of lines (defaults apply).
+    if isinstance(raw, list):
+        cfg = {"lines": raw}
+    elif isinstance(raw, dict) and isinstance(raw.get("lines"), list):
+        cfg = raw
+    else:
+        sys.exit('LINES.json must be {"voice":..., "rate":..., "lines":[...]} or a bare array of lines, '
+                 f'got {type(raw).__name__}. See the docstring at the top of tts.py.')
+    for i, ln in enumerate(cfg["lines"]):
+        if not isinstance(ln, dict) or "say" not in ln:
+            sys.exit(f'lines[{i}] must be an object with "say" (and an "id" you choose); got {ln!r}.')
+        ln.setdefault("id", f"l{i + 1:02d}")
     out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     only = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else set()
     res = {"voice": cfg.get("voice"), "rate": cfg.get("rate"), "lines": []}

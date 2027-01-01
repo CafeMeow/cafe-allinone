@@ -1,0 +1,6 @@
+# Scripts must keep LF: a CRLF shell script fails on Linux/macOS/WSL with
+# `$'\r': command not found`, even though Git Bash on Windows may tolerate it.
+/.gitattributes text eol=lf
+*.sh   text eol=lf
+*.mjs  text eol=lf
+*.py   text eol=lf
